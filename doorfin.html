@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoorFin | Your Money. Your Future. Your Game.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #2f2670;
+      --surface: rgba(255, 255, 255, 0.12);
+      --surface-2: rgba(255, 255, 255, 0.2);
+      --lime: #ffffff;
+      --coral: #6f61c8;
+      --text: #f8f8ff;
+      --muted: rgba(248, 248, 255, 0.82);
+      --border: rgba(255, 255, 255, 0.3);
+      --glow: 0 0 30px rgba(255, 255, 255, 0.22);
+      --brand-purple-1: #312773;
+      --brand-purple-2: #4a3ca5;
+      --brand-lilac: #b8afee;
+      --brand-ink: #1e1847;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 15% 20%, #5648b9, var(--bg) 45%),
+                  radial-gradient(circle at 85% 0%, rgba(184, 175, 238, 0.35), transparent 35%),
+                  var(--bg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+      background-size: 4px 4px;
+      z-index: 0;
+    }
+
+    .container { width: min(1160px, 92%); margin: 0 auto; position: relative; z-index: 1; }
+
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      margin: 12px auto;
+      width: min(1160px, 94%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      border-radius: 16px;
+      background: rgba(49, 39, 115, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 245, 245, 0.15);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand img {
+      display: block;
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .coin-counter {
+      background: rgba(184, 175, 238, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 99px;
+      padding: 0.3rem 0.7rem;
+      box-shadow: var(--glow);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.65rem 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--brand-purple-1);
+      box-shadow: 0 10px 26px rgba(255, 255, 255, 0.28);
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(245, 245, 245, 0.4);
+      color: var(--text);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.32); }
+      70% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); }
+    }
+
+    h1, h2, h3, h4, .display { font-family: "Poppins", sans-serif; font-weight: 700; }
+    p { color: var(--muted); line-height: 1.6; }
+
+    section { padding: 4.4rem 0; }
+
+    .glass {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      perspective: 900px;
+    }
+
+    .hero-wrap {
+      width: min(940px, 96%);
+      text-align: center;
+      padding: 3rem 1.2rem;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .hero-layer {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(4px);
+      opacity: 0.55;
+      pointer-events: none;
+      transition: transform 0.25s ease-out;
+    }
+
+    .hero-layer.a {
+      width: 320px;
+      height: 320px;
+      left: -110px;
+      top: -90px;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.02));
+    }
+
+    .hero-layer.b {
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      bottom: -70px;
+      background: radial-gradient(circle at 35% 35%, rgba(184, 175, 238, 0.45), rgba(184, 175, 238, 0.03));
+    }
+
+    .eyebrow { color: var(--lime); font-weight: 600; letter-spacing: 0.4px; text-transform: uppercase; font-size: 0.8rem; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 4rem); margin: 1rem 0 0.7rem; line-height: 1.15; font-weight: 700; }
+    .hero p { max-width: 760px; margin: 0 auto 1.5rem; font-size: 1rem; }
+
+    .cta-row { display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap; }
+
+    .float-icon {
+      position: absolute;
+      font-size: clamp(1.3rem, 3.6vw, 2.2rem);
+      opacity: 0.9;
+      animation: bob 5s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4));
+    }
+
+    .icon-1 { top: 18%; left: 8%; animation-delay: 0.4s; }
+    .icon-2 { top: 68%; left: 13%; animation-delay: 1.2s; }
+    .icon-3 { top: 25%; right: 8%; animation-delay: 0.7s; }
+    .icon-4 { top: 72%; right: 12%; animation-delay: 1.6s; }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(5deg); }
+    }
+
+    .floating-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .mini-card {
+      padding: 1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      animation: floatCard 4s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mini-card::after {
+      content: "";
+      position: absolute;
+      inset: -40% auto -40% -140%;
+      width: 80%;
+      transform: rotate(14deg);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: var(--glow);
+    }
+
+    .mini-card:hover::after { left: 155%; }
+
+    .mini-card:nth-child(2) { animation-delay: 0.45s; }
+    .mini-card:nth-child(3) { animation-delay: 0.95s; }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .section-head { margin-bottom: 1.2rem; }
+    .section-head h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+    .section-head p { max-width: 720px; margin-top: 0.45rem; }
+
+    .h-scroll {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(230px, 1fr);
+      gap: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.6rem;
+      scroll-snap-type: x mandatory;
+    }
+
+    .h-scroll::-webkit-scrollbar { height: 8px; }
+    .h-scroll::-webkit-scrollbar-thumb { background: rgba(245, 245, 245, 0.22); border-radius: 10px; }
+
+    .feature-card {
+      scroll-snap-align: start;
+      padding: 1rem;
+      min-height: 180px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--glow);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .feature-card h3 { margin: 0.55rem 0; font-size: 1.1rem; }
+
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+    .tool-card { padding: 1rem; }
+    .tool-card h3 { margin-bottom: 0.4rem; }
+    .input-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; margin: 1rem 0; }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .field input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0.6rem;
+      font-family: inherit;
+    }
+
+    .kpi {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 12px;
+      padding: 0.45rem 0.7rem;
+      background: rgba(184, 175, 238, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      margin-top: 0.55rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .stock {
+      padding: 0.8rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stock:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .price.pos { color: #ffffff; }
+    .price.neg { color: #d8d0ff; }
+    .price.flash {
+      animation: priceFlash 0.45s ease;
+    }
+
+    @keyframes priceFlash {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    .stock-actions { display: flex; gap: 0.45rem; margin-top: 0.55rem; }
+    .stock-actions button {
+      border: none;
+      border-radius: 10px;
+      padding: 0.4rem 0.62rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.13);
+      color: var(--text);
+    }
+
+    .stock-actions .buy { border: 1px solid rgba(255, 255, 255, 0.55); }
+    .stock-actions .sell { border: 1px solid rgba(184, 175, 238, 0.6); }
+
+    .budget-lines { margin: 1rem 0; display: grid; gap: 0.7rem; }
+    .budget-row { display: grid; grid-template-columns: 80px 1fr 55px; gap: 0.7rem; align-items: center; font-size: 0.93rem; }
+    .budget-row input[type="range"] { accent-color: var(--lime); }
+    .score-badge { margin-top: 0.6rem; display: inline-block; padding: 0.45rem 0.8rem; border-radius: 999px; font-weight: 700; background: rgba(255, 255, 255, 0.09); }
+
+    .video-grid, .age-grid, .testimonial-grid, .step-grid, .footer-grid { display: grid; gap: 1rem; }
+    .video-grid { grid-template-columns: repeat(3, 1fr); }
+    .age-grid { grid-template-columns: repeat(3, 1fr); }
+    .testimonial-grid { grid-template-columns: repeat(3, 1fr); }
+    .step-grid { grid-template-columns: repeat(3, 1fr); }
+
+    .video-card, .age-card, .quote-card, .step-card, .dash-card, .marketplace-card, .path-card {
+      padding: 1rem;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .video-card:hover, .age-card:hover, .quote-card:hover, .dash-card:hover, .path-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--glow);
+    }
+
+    .thumb {
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 0.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .thumb iframe { width: 100%; height: 100%; border: 0; }
+    .play-overlay {
+      position: absolute;
+      inset: auto auto 10px 10px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 0.28rem 0.68rem;
+      font-size: 0.82rem;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 1.3rem;
+      padding-left: 1.2rem;
+      border-left: 2px dashed rgba(255, 255, 255, 0.5);
+    }
+
+    .timeline-item { margin: 0 0 1rem; padding-left: 1rem; position: relative; }
+    .timeline-item::before {
+      content: "";
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--lime);
+      position: absolute;
+      left: -7px;
+      top: 5px;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+    }
+
+    .dashboard-preview {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .mockup {
+      padding: 0.8rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .mock-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+    .mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+    .mock-tile { background: rgba(255, 255, 255, 0.08); border-radius: 12px; min-height: 86px; padding: 0.55rem; border: 1px solid rgba(255, 255, 255, 0.12); }
+
+    .marketplace-card { text-align: center; padding: 1.5rem 1rem; border: 1px solid rgba(255, 255, 255, 0.4); }
+    .marketplace-card .coming { color: #ffffff; font-weight: 800; margin-bottom: 0.45rem; }
+    .waitlist { margin-top: 0.8rem; display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+    .waitlist input {
+      min-width: 230px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      padding: 0.58rem 0.88rem;
+      font-family: inherit;
+    }
+
+    footer {
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 2rem 0 2.5rem;
+    }
+
+    .footer-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+    .link-list { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .link-list a { color: var(--text); text-decoration: none; font-size: 0.92rem; opacity: 0.86; }
+    .powered { display: inline-block; margin-top: 0.55rem; border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; padding: 0.4rem 0.72rem; color: #ffffff; font-weight: 700; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .h-scroll .feature-card,
+    .video-grid .video-card,
+    .age-grid .age-card,
+    .testimonial-grid .quote-card {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .visible .feature-card,
+    .visible .video-card,
+    .visible .age-card,
+    .visible .quote-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .visible .feature-card:nth-child(1), .visible .video-card:nth-child(1), .visible .age-card:nth-child(1), .visible .quote-card:nth-child(1) { transition-delay: 0.05s; }
+    .visible .feature-card:nth-child(2), .visible .video-card:nth-child(2), .visible .age-card:nth-child(2), .visible .quote-card:nth-child(2) { transition-delay: 0.13s; }
+    .visible .feature-card:nth-child(3), .visible .video-card:nth-child(3), .visible .age-card:nth-child(3), .visible .quote-card:nth-child(3) { transition-delay: 0.21s; }
+    .visible .feature-card:nth-child(4) { transition-delay: 0.29s; }
+    .visible .feature-card:nth-child(5) { transition-delay: 0.37s; }
+    .visible .feature-card:nth-child(6) { transition-delay: 0.45s; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(920px, 96%);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #1a1540;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .modal-card iframe { width: 100%; aspect-ratio: 16/9; border: 0; display: block; }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      border: none;
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.17);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .hud-stack {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 250;
+      display: grid;
+      gap: 0.55rem;
+      pointer-events: none;
+    }
+
+    .hud-toast {
+      min-width: 210px;
+      max-width: 320px;
+      padding: 0.65rem 0.8rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(49, 39, 115, 0.92);
+      color: var(--text);
+      box-shadow: var(--glow);
+      transform: translateX(20px);
+      opacity: 0;
+      animation: toastIn 0.25s ease forwards, toastOut 0.35s ease 2.8s forwards;
+      font-size: 0.9rem;
+    }
+
+    .hud-toast strong { color: #ffffff; }
+
+    @keyframes toastIn {
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes toastOut {
+      to { transform: translateX(16px); opacity: 0; }
+    }
+
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 240;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 14px;
+      border-radius: 4px;
+      opacity: 0.95;
+      animation: confettiFall 900ms ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(90px) rotate(260deg) scale(0.7); opacity: 0; }
+    }
+
+    @media (max-width: 980px) {
+      .grid-2, .dashboard-preview { grid-template-columns: 1fr; }
+      .video-grid, .age-grid, .testimonial-grid, .step-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+      .market-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-meta .btn { display: none; }
+      .floating-cards, .video-grid, .age-grid, .testimonial-grid, .step-grid, .footer-grid { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr; }
+      .budget-row { grid-template-columns: 70px 1fr 45px; }
+      section { padding: 3.2rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="brand" href="#hero" aria-label="DoorFin home">
+      <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/m7V58j4NbGC4oR0R/doorfin-logo-YanqzlB7nQt7WQKP.png" alt="DoorFin logo" />
+    </a>
+    <div class="nav-meta">
+      <span class="coin-counter">DoorCoins: <strong id="doorCoins">0</strong></span>
+      <a href="#hero" class="btn btn-ghost">Login</a>
+      <a href="#hero" class="btn btn-primary">Sign Up Free</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="hero">
+    <div class="hero-layer a" data-parallax="0.03"></div>
+    <div class="hero-layer b" data-parallax="-0.04"></div>
+    <span class="float-icon icon-1">💰</span>
+    <span class="float-icon icon-2">📈</span>
+    <span class="float-icon icon-3">🏦</span>
+    <span class="float-icon icon-4">🪙</span>
+    <div class="hero-wrap glass reveal">
+      <div class="eyebrow">DoorFin - AI Financial Education</div>
+      <h1>Learn Money Like a Game.</h1>
+      <p>DoorFin teaches kids aged 6-18 how to save, invest, and build wealth through play.</p>
+      <p class="display" style="font-size:1.05rem;color:#ffffff;">Your Money. Your Future. Your Game.</p>
+      <div class="cta-row">
+        <a href="#tools" class="btn btn-primary">Start for Free</a>
+        <button class="btn btn-ghost" id="watchDemoBtn">Watch Demo</button>
+      </div>
+      <div class="floating-cards">
+        <div class="mini-card"><strong>+150 XP</strong><p>Weekly challenge complete</p></div>
+        <div class="mini-card"><strong>92% Streak</strong><p>Budget missions this month</p></div>
+        <div class="mini-card"><strong>AI Mentor Live</strong><p>Personalized tips unlocked</p></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="features" class="reveal">
+      <div class="section-head">
+        <h2>Feature Highlights</h2>
+        <p>Duolingo-style gamification meets Robinhood-style financial simulation, designed for kids, teens, and the adults guiding them.</p>
+      </div>
+      <div class="h-scroll">
+        <article class="feature-card glass"><h3>🤖 AI Money Mentor</h3><p>Your personal finance coach, powered by AI.</p></article>
+        <article class="feature-card glass"><h3>📊 Stock & Bond Simulator</h3><p>Buy, sell, and watch your portfolio grow (no real money).</p></article>
+        <article class="feature-card glass"><h3>💳 Virtual Credit Card Lab</h3><p>Learn how credit scores work through real scenarios.</p></article>
+        <article class="feature-card glass"><h3>🏪 Virtual Marketplace</h3><p>Shop affiliate deals and learn about value for money.</p></article>
+        <article class="feature-card glass"><h3>🎮 Financial Literacy Game</h3><p>Earn XP, unlock badges, and beat daily challenges.</p></article>
+        <article class="feature-card glass"><h3>🌱 ESG & Green Finance</h3><p>Invest in the planet, not just profit.</p></article>
+      </div>
+    </section>
+
+    <section id="tools" class="reveal">
+      <div class="section-head">
+        <h2>Interactive Financial Tools</h2>
+        <p>Try live simulations built for students to experiment, fail safely, and learn confidently.</p>
+      </div>
+      <div class="grid-2">
+        <article class="tool-card glass">
+          <h3>Tool 1 - Savings Goal Calculator</h3>
+          <p>Calculate how long your goal takes with weekly saving + compound growth.</p>
+          <div class="input-row">
+            <div class="field"><label for="goalAmount">Goal Amount ($)</label><input type="number" id="goalAmount" value="500" min="1" /></div>
+            <div class="field"><label for="weeklyAllowance">Weekly Allowance ($)</label><input type="number" id="weeklyAllowance" value="20" min="1" /></div>
+            <div class="field"><label for="interestRate">Interest (%)</label><input type="number" id="interestRate" value="4" min="0" step="0.1" /></div>
+          </div>
+          <button class="btn btn-primary" id="calcSavingsBtn">Calculate Goal</button>
+          <div class="kpi">Weeks to Goal: <span id="weeksToGoal" style="margin-left:6px;">0</span></div>
+          <canvas id="savingsChart" height="120" style="margin-top:0.7rem;"></canvas>
+        </article>
+
+        <article class="tool-card glass">
+          <h3>Tool 2 - Stock Market Simulator</h3>
+          <p>Trade fake stocks with virtual coins. Prices update every 3 seconds.</p>
+          <div class="kpi" style="margin-bottom:0.65rem;">Coins: <span id="coinBalance" style="margin-left:6px;">1000</span></div>
+          <div class="kpi" style="margin-left:0.35rem;">Portfolio Value: <span id="portfolioValue" style="margin-left:6px;">$0</span></div>
+          <div class="market-grid" id="stockContainer"></div>
+          <p id="tradeStatus">Make your first trade to start your investing streak.</p>
+        </article>
+      </div>
+
+      <article class="tool-card glass" style="margin-top:1rem;">
+        <h3>Tool 3 - Budget Planner</h3>
+        <p>Allocate your weekly budget across essentials and goals.</p>
+        <div class="grid-2">
+          <div>
+            <div class="budget-lines">
+              <div class="budget-row"><label for="foodRange">Food</label><input id="foodRange" type="range" min="0" max="100" value="30" /><span id="foodVal">30%</span></div>
+              <div class="budget-row"><label for="funRange">Fun</label><input id="funRange" type="range" min="0" max="100" value="30" /><span id="funVal">30%</span></div>
+              <div class="budget-row"><label for="savingsRange">Savings</label><input id="savingsRange" type="range" min="0" max="100" value="30" /><span id="savingsVal">30%</span></div>
+              <div class="budget-row"><label for="givingRange">Giving</label><input id="givingRange" type="range" min="0" max="100" value="10" /><span id="givingVal">10%</span></div>
+            </div>
+            <div class="score-badge">Financial Health Score: <span id="healthScore">85</span>/100</div>
+          </div>
+          <div><canvas id="budgetChart" height="180"></canvas></div>
+        </div>
+      </article>
+    </section>
+
+    <section id="youtube" class="reveal">
+      <div class="section-head">
+        <h2>Learn From The DoorFin Channel</h2>
+      </div>
+      <div class="video-grid">
+        <article class="video-card glass">
+          <div class="thumb"><iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="DoorFin lesson 1" allowfullscreen></iframe><span class="play-overlay">▶ Play</span></div>
+          <h4>Saving Challenges in 60 Seconds</h4>
+        </article>
+        <article class="video-card glass">
+          <div class="thumb"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="DoorFin lesson 2" allowfullscreen></iframe><span class="play-overlay">▶ Play</span></div>
+          <h4>Investing Basics for Teens</h4>
+        </article>
+        <article class="video-card glass">
+          <div class="thumb"><iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" title="DoorFin lesson 3" allowfullscreen></iframe><span class="play-overlay">▶ Play</span></div>
+          <h4>Credit Scores Made Easy</h4>
+        </article>
+      </div>
+      <a class="btn btn-ghost" href="https://www.youtube.com/" target="_blank" rel="noopener" style="margin-top:1rem;">Visit Full YouTube Channel</a>
+    </section>
+
+    <section id="how" class="reveal">
+      <div class="section-head">
+        <h2>How It Works</h2>
+      </div>
+      <div class="timeline glass">
+        <div class="timeline-item"><h4>🧠 Take the Quiz</h4><p>AI assesses your child's financial knowledge level and learning style.</p></div>
+        <div class="timeline-item"><h4>🎮 Play & Learn</h4><p>Interactive modules, simulations, and game challenges unlock new skills.</p></div>
+        <div class="timeline-item"><h4>📈 Track Progress</h4><p>Parents and teachers see measurable outcomes and confidence growth.</p></div>
+      </div>
+    </section>
+
+    <section id="paths" class="reveal">
+      <div class="section-head">
+        <h2>Age-Based Paths</h2>
+      </div>
+      <div class="age-grid">
+        <article class="age-card glass"><h3>🐣 Ages 6-9</h3><h4>Piggy Bank Heroes</h4><p>Saving basics, earning habits, and giving.</p></article>
+        <article class="age-card glass"><h3>🚀 Ages 10-13</h3><h4>Money Explorer</h4><p>Budgeting, banking, and goal setting missions.</p></article>
+        <article class="age-card glass"><h3>💼 Ages 14-18</h3><h4>Young Investor</h4><p>Stocks, credit, taxes, and entrepreneurship labs.</p></article>
+      </div>
+    </section>
+
+    <section id="dashboard" class="reveal">
+      <div class="section-head">
+        <h2>Parent & School Dashboard Preview</h2>
+      </div>
+      <div class="dashboard-preview">
+        <div class="dash-card glass mockup">
+          <div class="mock-header"><strong>DoorFin Command Center</strong><span>Week 12</span></div>
+          <div class="mock-grid">
+            <div class="mock-tile"><strong>Class Progress</strong><p>87% completion</p></div>
+            <div class="mock-tile"><strong>Family Challenge</strong><p>Save $25 this week</p></div>
+            <div class="mock-tile"><strong>Top Skill</strong><p>Smart Budgeting</p></div>
+            <div class="mock-tile"><strong>Lesson Packs</strong><p>15 ready-to-teach units</p></div>
+          </div>
+        </div>
+        <div class="dash-card glass">
+          <h3>Real progress visibility</h3>
+          <p>Parents and educators can track streaks, quizzes, challenge outcomes, and financial confidence growth in one place.</p>
+          <div style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <a class="btn btn-primary" href="#hero">For Parents</a>
+            <a class="btn btn-ghost" href="#hero">For Schools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marketplace" class="reveal">
+      <article class="marketplace-card glass">
+        <div class="coming">COMING SOON</div>
+        <h2>Virtual Marketplace</h2>
+        <p>Earn DoorCoins. Unlock real-world rewards from our financial partners.</p>
+        <form class="waitlist" id="waitlistForm">
+          <input type="email" id="waitlistEmail" required placeholder="Enter your email for waitlist" />
+          <button class="btn btn-primary" type="submit">Join Waitlist</button>
+        </form>
+        <p id="waitlistMessage" style="margin-top:0.45rem;"></p>
+      </article>
+    </section>
+
+    <section id="testimonials" class="reveal">
+      <div class="section-head"><h2>Families & Schools Love DoorFin</h2></div>
+      <div class="testimonial-grid">
+        <article class="quote-card glass"><h3>⭐⭐⭐⭐⭐</h3><p>"My 11-year-old now asks to track savings goals before buying games. Big win."</p><small>👩‍👦 Sana, Parent</small></article>
+        <article class="quote-card glass"><h3>⭐⭐⭐⭐⭐</h3><p>"Our class engagement jumped fast. Kids treat lessons like a mission board."</p><small>🏫 Mr. Rehan, Teacher</small></article>
+        <article class="quote-card glass"><h3>⭐⭐⭐⭐⭐</h3><p>"The stock simulator made money feel real without risk. Super addictive."</p><small>🧑‍🎓 Aisha, Age 15</small></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#hero" aria-label="DoorFin home">
+          <img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop,q=95/m7V58j4NbGC4oR0R/doorfin-logo-YanqzlB7nQt7WQKP.png" alt="DoorFin logo" />
+        </a>
+        <p style="max-width:300px;">Playful AI-powered money education for the next generation.</p>
+        <span class="powered">Powered by AI 🤖</span>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <div class="link-list">
+          <a href="#hero">About</a><a href="#hero">Pricing</a><a href="#dashboard">Schools</a><a href="#hero">Blog</a><a href="#hero">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4>Social</h4>
+        <div class="link-list">
+          <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p style="margin-top:0.65rem;">DoorFin © 2025</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="videoModal" aria-hidden="true">
+    <button class="modal-close" id="closeModalBtn" aria-label="Close video">✕</button>
+    <div class="modal-card">
+      <iframe id="demoFrame" src="" title="DoorFin demo video" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="confetti-wrap" id="confettiWrap"></div>
+  <div class="hud-stack" id="hudStack"></div>
+
+  <script>
+    const revealElements = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("visible"), index * 90);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealElements.forEach((el) => observer.observe(el));
+
+    const hero = document.getElementById("hero");
+    const parallaxNodes = hero.querySelectorAll("[data-parallax], .float-icon");
+    hero.addEventListener("mousemove", (event) => {
+      const rect = hero.getBoundingClientRect();
+      const centerX = event.clientX - rect.left - rect.width / 2;
+      const centerY = event.clientY - rect.top - rect.height / 2;
+      parallaxNodes.forEach((node) => {
+        const factor = Number(node.dataset.parallax || 0.015);
+        node.style.transform = `translate(${centerX * factor}px, ${centerY * factor}px)`;
+      });
+    });
+    hero.addEventListener("mouseleave", () => {
+      parallaxNodes.forEach((node) => { node.style.transform = ""; });
+    });
+
+    const doorCoinsEl = document.getElementById("doorCoins");
+    const maxCoins = 999;
+    let doorCoins = 0;
+
+    const hudStack = document.getElementById("hudStack");
+    const confettiWrap = document.getElementById("confettiWrap");
+    let streakCount = 0;
+    const actionHistory = [];
+
+    function pushToast(message, xp = 0) {
+      const toast = document.createElement("div");
+      toast.className = "hud-toast";
+      toast.innerHTML = `${xp > 0 ? `<strong>+${xp} XP</strong> · ` : ""}${message}`;
+      hudStack.appendChild(toast);
+      setTimeout(() => toast.remove(), 3400);
+      if (xp > 0) {
+        doorCoins = Math.min(maxCoins, doorCoins + Math.ceil(xp * 0.45));
+        doorCoinsEl.textContent = doorCoins;
+      }
+    }
+
+    function burstConfetti(x, y, amount = 16) {
+      const colors = ["#ffffff", "#d8d0ff", "#b8afee", "#6f61c8", "#f8f8ff"];
+      for (let i = 0; i < amount; i += 1) {
+        const bit = document.createElement("span");
+        bit.className = "confetti";
+        bit.style.background = colors[i % colors.length];
+        bit.style.left = `${x + (Math.random() * 40 - 20)}px`;
+        bit.style.top = `${y + (Math.random() * 20 - 10)}px`;
+        bit.style.animationDelay = `${Math.random() * 120}ms`;
+        confettiWrap.appendChild(bit);
+        setTimeout(() => bit.remove(), 1200);
+      }
+    }
+
+    function registerAction(label) {
+      const now = Date.now();
+      actionHistory.push(now);
+      while (actionHistory.length && now - actionHistory[0] > 90000) actionHistory.shift();
+      streakCount += 1;
+      if (streakCount % 3 === 0) {
+        pushToast(`${label} streak x${streakCount}!`, 25);
+      } else {
+        pushToast(`${label} done`, 10);
+      }
+    }
+    window.addEventListener("scroll", () => {
+      const doc = document.documentElement;
+      const scrollPct = doc.scrollTop / (doc.scrollHeight - doc.clientHeight || 1);
+      const target = Math.min(maxCoins, Math.floor(scrollPct * maxCoins));
+      if (target > doorCoins) {
+        doorCoins += Math.ceil((target - doorCoins) * 0.12);
+        if (doorCoins > target) doorCoins = target;
+        doorCoinsEl.textContent = doorCoins;
+      }
+    });
+
+    const modal = document.getElementById("videoModal");
+    const demoFrame = document.getElementById("demoFrame");
+    document.getElementById("watchDemoBtn").addEventListener("click", () => {
+      demoFrame.src = "https://www.youtube.com/embed/ysz5S6PUM-U?autoplay=1";
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    });
+    const closeModal = () => {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      demoFrame.src = "";
+    };
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    const savingsChartCtx = document.getElementById("savingsChart");
+    const savingsChart = new Chart(savingsChartCtx, {
+      type: "bar",
+      data: {
+        labels: ["Week 1"],
+        datasets: [{
+          label: "Savings Growth ($)",
+          data: [0],
+          backgroundColor: "rgba(198,255,0,0.7)",
+          borderColor: "rgba(198,255,0,1)",
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "#f5f5f5" } } },
+        scales: {
+          x: { ticks: { color: "#f5f5f5" }, grid: { color: "rgba(255,255,255,0.08)" } },
+          y: { ticks: { color: "#f5f5f5" }, grid: { color: "rgba(255,255,255,0.08)" } }
+        }
+      }
+    });
+
+    const weeksEl = document.getElementById("weeksToGoal");
+    function animateNumber(el, target) {
+      const start = Number(el.textContent) || 0;
+      const duration = 700;
+      let startTs = null;
+      const step = (timestamp) => {
+        if (!startTs) startTs = timestamp;
+        const progress = Math.min((timestamp - startTs) / duration, 1);
+        el.textContent = Math.floor(start + (target - start) * progress);
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+
+    function runSavingsCalc() {
+      const goal = Number(document.getElementById("goalAmount").value);
+      const weekly = Number(document.getElementById("weeklyAllowance").value);
+      const rate = Number(document.getElementById("interestRate").value) / 100 / 52;
+      let total = 0;
+      let weeks = 0;
+      const points = [];
+      while (total < goal && weeks < 520) {
+        weeks += 1;
+        total = (total + weekly) * (1 + rate);
+        if (weeks % Math.ceil(Math.max(1, weeks / 12)) === 0 || total >= goal) points.push(total.toFixed(2));
+      }
+      const labels = points.map((_, i) => "W" + Math.max(1, Math.round(((i + 1) / points.length) * weeks)));
+      savingsChart.data.labels = labels;
+      savingsChart.data.datasets[0].data = points;
+      savingsChart.update();
+      animateNumber(weeksEl, weeks);
+      registerAction("Savings calc");
+      const calcBtn = document.getElementById("calcSavingsBtn");
+      const rect = calcBtn.getBoundingClientRect();
+      burstConfetti(rect.left + rect.width / 2, rect.top + 10, 14);
+    }
+    document.getElementById("calcSavingsBtn").addEventListener("click", runSavingsCalc);
+    runSavingsCalc();
+
+    const stocks = [
+      { id: "snack", name: "SnackCo 🍕", price: 42, shares: 0 },
+      { id: "game", name: "GameZone 🎮", price: 65, shares: 0 },
+      { id: "solar", name: "SolarPeak ☀️", price: 53, shares: 0 }
+    ];
+    let virtualCoins = 1000;
+
+    const stockContainer = document.getElementById("stockContainer");
+    const coinBalanceEl = document.getElementById("coinBalance");
+    const portfolioValueEl = document.getElementById("portfolioValue");
+    const tradeStatusEl = document.getElementById("tradeStatus");
+
+    function portfolioValue() {
+      return stocks.reduce((sum, s) => sum + s.price * s.shares, 0);
+    }
+
+    function renderStocks() {
+      stockContainer.innerHTML = "";
+      stocks.forEach((stock) => {
+        const stockEl = document.createElement("div");
+        stockEl.className = "stock";
+        stockEl.innerHTML = `
+          <h4>${stock.name}</h4>
+          <p class="price" id="price-${stock.id}">$${stock.price.toFixed(2)}</p>
+          <p>Owned: ${stock.shares} shares</p>
+          <div class="stock-actions">
+            <button class="buy" data-action="buy" data-id="${stock.id}">Buy</button>
+            <button class="sell" data-action="sell" data-id="${stock.id}">Sell</button>
+          </div>
+        `;
+        stockContainer.appendChild(stockEl);
+      });
+      coinBalanceEl.textContent = virtualCoins.toFixed(2);
+      portfolioValueEl.textContent = "$" + portfolioValue().toFixed(2);
+    }
+
+    stockContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const stock = stocks.find((s) => s.id === btn.dataset.id);
+      if (!stock) return;
+      if (btn.dataset.action === "buy") {
+        if (virtualCoins >= stock.price) {
+          stock.shares += 1;
+          virtualCoins -= stock.price;
+          tradeStatusEl.textContent = `Bought 1 ${stock.name}.`;
+          registerAction("Trade");
+          const rect = btn.getBoundingClientRect();
+          burstConfetti(rect.left + rect.width / 2, rect.top, 10);
+        } else {
+          tradeStatusEl.textContent = "Not enough coins for that trade.";
+          pushToast("Not enough coins", 0);
+        }
+      } else if (btn.dataset.action === "sell") {
+        if (stock.shares > 0) {
+          stock.shares -= 1;
+          virtualCoins += stock.price;
+          tradeStatusEl.textContent = `Sold 1 ${stock.name}.`;
+          registerAction("Trade");
+        } else {
+          tradeStatusEl.textContent = `No ${stock.name} shares to sell.`;
+          pushToast("No shares to sell", 0);
+        }
+      }
+      renderStocks();
+    });
+
+    function randomWalkPrices() {
+      stocks.forEach((stock) => {
+        const previous = stock.price;
+        const change = (Math.random() - 0.5) * 4.5;
+        stock.price = Math.max(4, stock.price + change);
+        stock.delta = stock.price - previous;
+      });
+      renderStocks();
+      stocks.forEach((stock) => {
+        const priceEl = document.getElementById("price-" + stock.id);
+        if (!priceEl) return;
+        priceEl.classList.toggle("pos", stock.delta >= 0);
+        priceEl.classList.toggle("neg", stock.delta < 0);
+        priceEl.classList.remove("flash");
+        void priceEl.offsetWidth;
+        priceEl.classList.add("flash");
+      });
+    }
+    renderStocks();
+    setInterval(randomWalkPrices, 3000);
+
+    const budgetCtx = document.getElementById("budgetChart");
+    const budgetChart = new Chart(budgetCtx, {
+      type: "doughnut",
+      data: {
+        labels: ["Food", "Fun", "Savings", "Giving"],
+        datasets: [{
+          data: [30, 30, 30, 10],
+          backgroundColor: ["#b8afee", "#8e80e5", "#ffffff", "#6f61c8"],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        plugins: { legend: { labels: { color: "#f5f5f5" } } }
+      }
+    });
+
+    const ranges = ["food", "fun", "savings", "giving"];
+    function updateBudget() {
+      const vals = ranges.map((id) => Number(document.getElementById(id + "Range").value));
+      const sum = vals.reduce((a, b) => a + b, 0) || 1;
+      const normalized = vals.map((v) => Math.round((v / sum) * 100));
+      ranges.forEach((id, idx) => {
+        document.getElementById(id + "Val").textContent = normalized[idx] + "%";
+      });
+      budgetChart.data.datasets[0].data = normalized;
+      budgetChart.update();
+
+      const savingsWeight = normalized[2];
+      const givingWeight = normalized[3];
+      const funWeight = normalized[1];
+      const score = Math.max(35, Math.min(99, 60 + savingsWeight * 0.55 + givingWeight * 0.2 - Math.max(0, funWeight - 35) * 0.35));
+      document.getElementById("healthScore").textContent = Math.round(score);
+    }
+    ranges.forEach((id) => document.getElementById(id + "Range").addEventListener("input", updateBudget));
+    updateBudget();
+
+    document.getElementById("waitlistForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("waitlistEmail").value.trim();
+      const msg = document.getElementById("waitlistMessage");
+      if (email.includes("@") && email.includes(".")) {
+        msg.style.color = "#ffffff";
+        msg.textContent = "You're on the list! Bonus +50 DoorCoins unlocked.";
+        doorCoins = Math.min(maxCoins, doorCoins + 50);
+        doorCoinsEl.textContent = doorCoins;
+        registerAction("Waitlist");
+        const rect = e.target.getBoundingClientRect();
+        burstConfetti(rect.left + rect.width / 2, rect.top + 20, 20);
+        pushToast("Marketplace early access secured", 40);
+        e.target.reset();
+      } else {
+        msg.style.color = "#ff5c5c";
+        msg.textContent = "Enter a valid email to join the waitlist.";
+        pushToast("Please enter a valid email", 0);
+      }
+    });
+  </script>
+</body>
+</html>
