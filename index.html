@@ -393,15 +393,53 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .thumb iframe { width: 100%; height: 100%; border: 0; }
-    .play-overlay {
+    .thumb iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-poster {
       position: absolute;
-      inset: auto auto 10px 10px;
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      border-radius: 999px;
-      padding: 0.28rem 0.68rem;
-      font-size: 0.82rem;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      background: var(--brand-ink) center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .video-poster:focus {
+      outline: 2px solid var(--brand-lilac);
+      outline-offset: 3px;
+    }
+
+    .video-poster .play-ring {
+      width: 4.25rem;
+      height: 4.25rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--brand-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      padding-left: 0.2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .video-poster:hover .play-ring,
+    .video-poster:focus .play-ring {
+      transform: scale(1.06);
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
     }
 
     .timeline {
@@ -700,25 +738,38 @@
       </article>
     </section>
 
-    <section id="youtube" class="reveal">
+    <section id="lessons" class="reveal">
       <div class="section-head">
-        <h2>Learn From The DoorFin Channel</h2>
+        <h2>Lesson videos</h2>
+        <p>Short clips built for DoorFin—tap play to watch.</p>
       </div>
       <div class="video-grid">
         <article class="video-card glass">
-          <div class="thumb"><iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="DoorFin lesson 1" allowfullscreen></iframe><span class="play-overlay">▶ Play</span></div>
+          <div class="thumb" data-video-id="jNQXAC9IVRw">
+            <button type="button" class="video-poster" style="background-image:url(https://i.ytimg.com/vi/jNQXAC9IVRw/maxresdefault.jpg)" aria-label="Play: Saving Challenges in 60 Seconds">
+              <span class="play-ring" aria-hidden="true">▶</span>
+            </button>
+          </div>
           <h4>Saving Challenges in 60 Seconds</h4>
         </article>
         <article class="video-card glass">
-          <div class="thumb"><iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="DoorFin lesson 2" allowfullscreen></iframe><span class="play-overlay">▶ Play</span></div>
+          <div class="thumb" data-video-id="dQw4w9WgXcQ">
+            <button type="button" class="video-poster" style="background-image:url(https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg)" aria-label="Play: Investing Basics for Teens">
+              <span class="play-ring" aria-hidden="true">▶</span>
+            </button>
+          </div>
           <h4>Investing Basics for Teens</h4>
         </article>
         <article class="video-card glass">
-          <div class="thumb"><iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" title="DoorFin lesson 3" allowfullscreen></iframe><span class="play-overlay">▶ Play</span></div>
+          <div class="thumb" data-video-id="ysz5S6PUM-U">
+            <button type="button" class="video-poster" style="background-image:url(https://i.ytimg.com/vi/ysz5S6PUM-U/maxresdefault.jpg)" aria-label="Play: Credit Scores Made Easy">
+              <span class="play-ring" aria-hidden="true">▶</span>
+            </button>
+          </div>
           <h4>Credit Scores Made Easy</h4>
         </article>
       </div>
-      <a class="btn btn-ghost" href="https://www.youtube.com/" target="_blank" rel="noopener" style="margin-top:1rem;">Visit Full YouTube Channel</a>
+      <a class="btn btn-ghost" href="#hero" style="margin-top:1rem;">Get notified when new lessons drop</a>
     </section>
 
     <section id="how" class="reveal">
@@ -822,7 +873,7 @@
   <div class="modal" id="videoModal" aria-hidden="true">
     <button class="modal-close" id="closeModalBtn" aria-label="Close video">✕</button>
     <div class="modal-card">
-      <iframe id="demoFrame" src="" title="DoorFin demo video" allowfullscreen></iframe>
+      <iframe id="demoFrame" src="" title="DoorFin demo video" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe>
     </div>
   </div>
 
@@ -912,10 +963,31 @@
       }
     });
 
+    const ytEmbedBase = "https://www.youtube-nocookie.com/embed/";
+    const ytEmbedParams = "autoplay=1&modestbranding=1&rel=0&playsinline=1&color=white";
+
+    function buildEmbedSrc(videoId) {
+      return `${ytEmbedBase}${videoId}?${ytEmbedParams}`;
+    }
+
+    document.querySelectorAll(".thumb[data-video-id]").forEach((thumb) => {
+      const videoId = thumb.dataset.videoId;
+      const poster = thumb.querySelector(".video-poster");
+      if (!poster || !videoId) return;
+      poster.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = buildEmbedSrc(videoId);
+        iframe.title = poster.getAttribute("aria-label") || "Lesson video";
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        thumb.replaceChildren(iframe);
+      });
+    });
+
     const modal = document.getElementById("videoModal");
     const demoFrame = document.getElementById("demoFrame");
     document.getElementById("watchDemoBtn").addEventListener("click", () => {
-      demoFrame.src = "https://www.youtube.com/embed/ysz5S6PUM-U?autoplay=1";
+      demoFrame.src = buildEmbedSrc("ysz5S6PUM-U");
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
     });
